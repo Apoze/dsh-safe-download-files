@@ -2,7 +2,7 @@ import { defineTool } from "@deepseek-ai/dsh-tools";
 import { downloadBatch, LIMITS } from "./downloader.js";
 
 export const name = "safe-download-files";
-export const inject = ["tools", "systemPrompt"];
+export const inject = ["tools", "systemPrompt", "workingDirectory"];
 
 const itemSchema = {
   type: "object",
@@ -79,7 +79,7 @@ export function apply(ctx) {
     },
     timeoutMs: LIMITS.toolTimeoutMs,
     async execute(args, exec) {
-      const cwd = exec.agent?.session.header.cwd;
+      const cwd = exec.agent && await ctx.workingDirectory.ensure(exec.agent, exec.signal);
       if (typeof cwd !== "string" || cwd.length === 0) {
         throw new Error("download_files requires a session workspace");
       }

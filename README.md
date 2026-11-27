@@ -77,8 +77,8 @@ Cette version cible les contrats V4 de DSH et Cordis 4.0.4. L’installation loc
 
 Pour développer contre le fork natif : installer les dépendances, puis exécuter `DSH_NATIVE_ROOT=/chemin/du/fork node scripts/link-native-core.mjs` avant la compilation. Les liens restent locaux dans `node_modules` ; les manifests et fichiers de verrouillage restent portables.
 
-## DSH 0.2.1 compatibility
+## DSH Desktop compatibility
 
-This version targets DSH `0.2.2-rc.5`; the manifest declares this tested runtime through `engines.dsh`. Earlier plugin versions remain available in Git history for DSH `0.2.0-rc.1`.
+This version targets DSH `0.2.3-alpha.2`; the manifest declares this tested runtime through `engines.dsh`. Earlier plugin versions remain available in Git history for DSH `0.2.0-rc.1`.
 
 The removed DSH runtime-invariant package is no longer a direct dependency. Public-URL validation and download protections remain enabled.
